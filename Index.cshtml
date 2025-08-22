@@ -1,0 +1,44 @@
+﻿@model CreativeAgency.Web.Models.ContactFormModel
+
+@{
+    ViewBag.Title = "Contact Us";
+}
+
+<h1>Contact Us</h1>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.FirstName)
+        @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.FirstName)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.LastName)
+        @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.LastName)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Email)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.EnquiryType)
+        @Html.DropDownListFor(m => m.EnquiryType, new SelectList(new[] { "General", "Support", "Sales" }), "Select Enquiry Type", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.EnquiryType)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Summary)
+        @Html.TextAreaFor(m => m.Summary, new { @class = "form-control", rows = 5 })
+        @Html.ValidationMessageFor(m => m.Summary)
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+} 

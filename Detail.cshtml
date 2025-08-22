@@ -1,0 +1,28 @@
+﻿@{
+    ViewBag.Title = "Blog Post";
+}
+
+<div class="container">
+    <h1>Blog Post: @ViewBag.Slug</h1>
+
+    <div class="blog-content">
+        @if (ViewBag.Slug == "first-blog-post")
+        {
+            <p>Welcome to our first blog post! Here we discuss the importance of creative design in modern business.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget ultricies ultricies, nunc nisl aliquam nunc, eget aliquam nisl nunc eget nisl.</p>
+        }
+        else if (ViewBag.Slug == "second-blog-post")
+        {
+            <p>In our second post, we explore the latest trends in web development for creative agencies.</p>
+            <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Nullam euismod, nisl eget ultricies ultricies, nunc nisl aliquam nunc, eget aliquam nisl nunc eget nisl.</p>
+        }
+        else
+        {
+            <p>This is a generic blog post. In a real application, this content would be loaded from a database based on the slug.</p>
+        }
+    </div>
+
+    <div class="back-link">
+        <a href="/blog">← Back to Blog List</a>
+    </div>
+</div>
